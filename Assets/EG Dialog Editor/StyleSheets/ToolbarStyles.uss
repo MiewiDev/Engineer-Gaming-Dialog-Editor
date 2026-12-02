@@ -1,0 +1,9 @@
+VisualElement {
+    background-color: rgb(40, 40, 40);
+}
+
+#ToolbarLabel {
+    color: yellow;
+    font-size: 14px;
+    margin-top: 1px;
+}
