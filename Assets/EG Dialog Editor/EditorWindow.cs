@@ -58,27 +58,57 @@ namespace EG.DialogEditor
             label.name = "ToolbarLabel";
             toolbar.Add(label);
 
-            #region AddNodes
-
             Rect viewCenterRect = new Rect(graphView.GetViewCenter(), Vector2.zero);
 
-            var addNodeButton = new Button(() => graphView.CreateNode(new DialogNode(viewCenterRect, null)))
-            { text = "+ Dialog Node" };
-            toolbar.Add(addNodeButton);
+            #region AddNodes
 
-            //var addEventNodeButton = new Button(() => graphView.CreateNode(new PrototypeEventNode(graphView.GetViewCenter(), graphView)))
-            //{ text = "+ Event Node" };
-            //toolbar.Add(addEventNodeButton);
+            // Create Node Dropdown
+            List<string> nodeTypes = new List<string>() { "+ DialogNode", "+ Event Node", "+ Decision Node" };
+            var nodeDropdown = new DropdownField() 
+            { name = "NodeDropdown" };
+            nodeDropdown.AddToClassList("NodeCreate");
+
+            nodeDropdown.choices = nodeTypes;
+            string choice = nodeTypes[0];
+
+            nodeDropdown.RegisterValueChangedCallback(evt =>
+            { choice = evt.newValue; });
+            toolbar.Add(nodeDropdown);
+
+
+            // Create Node Button
+            var CreateNode = new Button()
+            { text = "+ Create Node" };
+
+            CreateNode.AddToClassList("NodeCreate");
+
+            CreateNode.clicked += () =>
+            {
+                switch (choice)
+                {
+                    case "+ DialogNode":
+                        graphView.CreateNode(new DialogNode(viewCenterRect, null));
+                        break;
+                    case "+ Event Node":
+                        graphView.CreateNode(new EventNode(viewCenterRect,null));
+                        break;
+                    case "+ Decision Node":
+                        graphView.CreateNode(new DecisionNode(viewCenterRect, null));
+                        break;
+                }
+            };
+
+            toolbar.Add(CreateNode);
 
             #endregion
 
-            var clearButton = new Button(() => graphView.ClearGraph()) { text = "Clear" };
-            toolbar.Add(clearButton);
+            VisualElement SaveClearContainer = new VisualElement();
+            SaveClearContainer.AddToClassList("SaveLoad");
 
             #region Load
 
             var loadField = new ObjectField("Load: ") { objectType = typeof(DialogSave) };
-            loadField.Q<Label>().style.minWidth = 50;
+            loadField.Q<Label>().style.minWidth = 40;
             loadField.style.minWidth = 180;
 
             loadField.RegisterValueChangedCallback(value =>
@@ -88,28 +118,38 @@ namespace EG.DialogEditor
                     Load(saveAsset);
                 }
             });
-            toolbar.Add(loadField);
+            SaveClearContainer.Add(loadField);
 
             #endregion
 
             #region Save
 
+            // Create SaveName Field
             string saveName = "";
             var saveNameField = new TextField("SaveName: ") { value = saveName };
             saveNameField.Q<Label>().style.minWidth = 50;
-            saveNameField.style.minWidth = 180;
+            saveNameField.style.minWidth = 280;
 
             saveNameField.RegisterValueChangedCallback(value =>
             { saveName = value.newValue; });
 
             saveNameField.SetValueWithoutNotify(saveName);
-            toolbar.Add(saveNameField);
+            SaveClearContainer.Add(saveNameField);
 
+            // Create Save Button
+            var save = new Button(() => Save(saveName)) 
+            { text = "Save", name = "SaveButton" };
 
-            var save = new Button(() => Save(saveName)) { text = "Save" };
-            toolbar.Add(save);
+            SaveClearContainer.Add(save);
 
             #endregion
+
+            // create Clear Button
+            var clearButton = new Button(() => graphView.ClearGraph())
+            { text = "Clear" , name = "ClearButton" };
+
+            SaveClearContainer.Add(clearButton);
+            toolbar.Add(SaveClearContainer);
 
             rootVisualElement.Insert(0, toolbar);
         }

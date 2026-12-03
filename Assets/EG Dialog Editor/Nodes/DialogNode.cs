@@ -25,11 +25,15 @@ namespace EG.DialogEditor
         {
             var nameField = new TextField("Talker Name");
             nameField.value = TalkerName;
+            nameField.style.minWidth = 80;
+
             nameField.RegisterValueChangedCallback(evt => TalkerName = evt.newValue);
             mainContainer.Add(nameField);
 
             var textField = new TextField("Dialogue Text");
             textField.value = Text;
+            textField.style.minWidth = 80;
+
             textField.RegisterValueChangedCallback(evt => Text = evt.newValue);
             mainContainer.Add(textField);
         }

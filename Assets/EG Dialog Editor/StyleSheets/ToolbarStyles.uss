@@ -1,9 +1,72 @@
 VisualElement {
-    background-color: rgb(40, 40, 40);
+    align-self: center;
+}
+
+.NodeCreate {
+    height: 15px;
+    margin-top: 2.5px;
+    margin-right: 40px;
+    padding-height: 10px;
+}
+
+#NodeDropdown {
+    width: 150px;
+    margin-left: 25px;
+    margin-right: 5px;
+}
+
+.unity-toolbar {
+    background-color: rgb(70, 70, 70);
+    height: 30px;
+}
+
+.unity-base-field{
+    margin-top: 5px;
+    margin-left: 10px;
+    margin-right: 10px;
+    height: 20px;
 }
 
 #ToolbarLabel {
-    color: yellow;
+    color: rgb(255, 255, 170);
+    font-size: 16px;
+    margin-top: 5px;
+    margin-left: 10px;
+    margin-right: 40px;
+}
+
+.SaveLoad {
+    margin-left: auto;
+    margin-right: 20px;
+    align-self: flex-end;
+    align-items: stretch;
+    flex-direction: Row;
+}
+
+#ClearButton {
+    background-color: rgb(250, 100, 100);
+    color: black;
+    padding: 10px 10px;
+    cursor: pointer;
+}
+
+#SaveButton {
+    background-color: rgb(100, 250, 100);
+    color: black;
+    padding: 10px 10px;
+    cursor: pointer;
+}
+
+.unity-label
+{
+    -unity-font-style: bold;
     font-size: 14px;
-    margin-top: 1px;
+}
+
+.unity-button {
+    background-color: rgb(215, 215, 215);
+    color: black;
+    padding: 10px 10px;
+    cursor: pointer;
+    -unity-font-style: bold;
 }
