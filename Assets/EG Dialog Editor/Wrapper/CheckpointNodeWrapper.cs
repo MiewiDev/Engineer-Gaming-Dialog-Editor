@@ -1,19 +1,12 @@
+using System;
 using UnityEngine;
 
 namespace EG.DialogEditor
 {
-    public class CheckpointNodeWrapper : MonoBehaviour
+    [Serializable]
+    public class CheckpointNodeWrapper : NodeBaseWrapper
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-        
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-        
-        }
+        public CheckpointNodeWrapper(string guid, Rect nodePosition) : base(guid, nodePosition)
+        { }
     }
 }

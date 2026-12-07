@@ -9,50 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03dcac4b1e6ac69438dfd3a546dec141, type: 3}
+  m_Script: {fileID: 11500000, guid: 1486a00c4b2eec848bfe0e15a4634531, type: 3}
   m_Name: Save
-  m_EditorClassIdentifier: Assembly-CSharp::PrototypeDialogSave
+  m_EditorClassIdentifier: EG.DialogEditor::EG.DialogEditor.DialogSave
   nodes:
-  - rid: 6766526553578799222
-  - rid: 6766526553578799223
-  - rid: 6766526553578799224
-  references:
-    version: 2
-    RefIds:
-    - rid: 6766526553578799222
-      type: {class: ProtDialogNodeWrapper, ns: , asm: Assembly-CSharp}
-      data:
-        guid: 423754e4-7de0-4f08-bfe5-e24c65a69edb
-        Connections:
-        - OutputIndex: 0
-          TargetNodeIndex: 2
-        nodePosition:
-          serializedVersion: 2
-          x: 382
-          y: 104
-          width: 148.66669
-          height: 118.66667
-    - rid: 6766526553578799223
-      type: {class: ProtStartNodeWrapper, ns: , asm: Assembly-CSharp}
-      data:
-        guid: 14963bba-813a-4b93-96b8-db128f4f05d4
-        Connections:
-        - OutputIndex: 0
-          TargetNodeIndex: 0
-        nodePosition:
-          serializedVersion: 2
-          x: -10.666667
-          y: 144
-          width: 106.666664
-          height: 78.66667
-    - rid: 6766526553578799224
-      type: {class: ProtDialogNodeWrapper, ns: , asm: Assembly-CSharp}
-      data:
-        guid: e3fce3f4-7b90-4e50-a036-004d37b49d54
-        Connections: []
-        nodePosition:
-          serializedVersion: 2
-          x: 592
-          y: 179.33334
-          width: 148.66669
-          height: 118.66667
+  - Connections:
+    - OutputIndex: 0
+      TargetNodeIndex: 1
+  - Connections: []

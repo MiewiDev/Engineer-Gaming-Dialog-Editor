@@ -1,19 +1,15 @@
+using System;
 using UnityEngine;
 
 namespace EG.DialogEditor
 {
-    public class DialogNodeWrapper : MonoBehaviour
+    [Serializable]
+    public class DialogNodeWrapper : NodeBaseWrapper
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-        
-        }
+        public string Text { get; private set; }
+        public string Speaker { get; private set; }
 
-        // Update is called once per frame
-        void Update()
-        {
-        
-        }
+        public DialogNodeWrapper(string guid, Rect nodePosition, string text,string speaker) : base(guid, nodePosition)
+        { Text = text; Speaker = speaker; }
     }
 }

@@ -11,6 +11,7 @@ namespace EG.DialogEditor
     {
         public virtual string DefaultNodeName { get; protected set; } = "BaseNode";
         public string Guid { get; private set; }
+        public void SetGuid(string guidIn) { Guid = guidIn; }
 
         public string NodeName { get; protected set; }
         public Rect NodeRect { get; protected set; }
@@ -24,15 +25,13 @@ namespace EG.DialogEditor
             return outputPorts;
         }
 
-        public BaseNode(Rect nodeRectIn, string nodeNameIn)
+        public BaseNode(Rect nodeRectIn)
         {
             Guid = System.Guid.NewGuid().ToString();
             NodeRect = new Rect(nodeRectIn.position, defaultNodeSize);
             SetPosition(NodeRect);
 
-            // Set the node name, if null or empty, set to default node name
-            NodeName = !string.IsNullOrEmpty(nodeNameIn) ? nodeNameIn : DefaultNodeName;
-            title = NodeName;
+            title = DefaultNodeName;
 
             styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/EG Dialog Editor/StyleSheets/NodeStyles.uss"));
 

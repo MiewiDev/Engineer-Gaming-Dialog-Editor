@@ -1,19 +1,24 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace EG.DialogEditor
 {
-    public class NodeBaseWrapper : MonoBehaviour
+    [Serializable]
+    public class Connection
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-        
-        }
+        public int OutputIndex;
+        public int TargetNodeIndex;
+    }
+    [Serializable]
+    public class NodeBaseWrapper
+    {
+        public string Guid { get; private set; }
 
-        // Update is called once per frame
-        void Update()
-        {
-        
-        }
+        public List<Connection> Connections = new List<Connection>();
+        public Rect NodePosition { get; private set; }
+
+        public NodeBaseWrapper(string guid, Rect nodePosition)
+        { Guid = guid; NodePosition = nodePosition; }
     }
 }

@@ -1,19 +1,23 @@
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace EG.DialogEditor
 {
-    public class CheckpointNode : MonoBehaviour
+    public class CheckpointNode : BaseNode
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-        
-        }
 
-        // Update is called once per frame
-        void Update()
+        public override string DefaultNodeName { get; protected set; } = "CheckpointNode";
+
+        public CheckpointNode(Rect nodeRectIn) : base(nodeRectIn)
+        { titleContainer.AddToClassList("checkpoint-node-title"); }
+
+
+        public override void CreatePorts()
         {
-        
+            AddInputPort("Input", typeof(BaseNode), Port.Capacity.Multi);
+
+            AddOutputPort("Next", typeof(BaseNode), Port.Capacity.Single);
         }
     }
 }

@@ -11,10 +11,10 @@ namespace EG.DialogEditor
         public string TalkerName { get; private set; }
         public string Text { get; private set; }
 
-        public DialogNode(Rect nodeRectIn, string nodeNameIn) : base(nodeRectIn, nodeNameIn)
+        public DialogNode(Rect nodeRectIn) : base(nodeRectIn)
         { }
 
-        public DialogNode(Rect nodeRectIn, string nodeNameIn, string dialogueTextIn, string nameIn) : base(nodeRectIn, nodeNameIn)
+        public DialogNode(Rect nodeRectIn, string dialogueTextIn, string nameIn) : base(nodeRectIn)
         {
             Text = dialogueTextIn;
             TalkerName = nameIn;

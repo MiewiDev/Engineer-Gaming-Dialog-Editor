@@ -1,19 +1,15 @@
 using UnityEngine;
+using System.Collections.Generic;
+using System;
 
 namespace EG.DialogEditor
 {
-    public class DecisionNodeWrapper : MonoBehaviour
+    [Serializable]
+    public class DecisionNodeWrapper : NodeBaseWrapper
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-        
-        }
+        public List<string> Options = new List<string>();
 
-        // Update is called once per frame
-        void Update()
-        {
-        
-        }
+        public DecisionNodeWrapper(string guid, Rect nodePosition, List<string> optionsIn) : base(guid, nodePosition)
+        { Options = optionsIn; }
     }
 }

@@ -13,8 +13,11 @@ namespace EG.DialogEditor
         public List<string> Options { get; private set; } = new List<string>();
         public override string DefaultNodeName { get; protected set; } = "DecisionNode";
         
-        public DecisionNode(Rect nodeRectIn, string nodeNameIn) : base(nodeRectIn, nodeNameIn)
+        public DecisionNode(Rect nodeRectIn) : base(nodeRectIn)
         { }
+
+        public DecisionNode(Rect nodeRectIn, List<string> optionsIn) : base(nodeRectIn)
+        { Options = optionsIn ?? new List<string>(); }
 
         public override void CreateFields()
         {
@@ -34,7 +37,7 @@ namespace EG.DialogEditor
             titleButtonContainer.Add(addChoiceButton);
         }
 
-        private void AddChoicePort()
+        public void AddChoicePort(string overriddenName = null)
         {
             var output = GetPortInstance(Direction.Output, typeof(BaseNode));
 
@@ -42,9 +45,9 @@ namespace EG.DialogEditor
             if (oldLabel != null) output.contentContainer.Remove(oldLabel);
 
             int index = outputContainer.Query<Port>().ToList().Count;
-            var choiceName = $"Choice {index + 1}";
+            var choiceName = string.IsNullOrEmpty(overriddenName) ? $"Choice {index + 1}" : overriddenName;
 
-            var choiceField = new TextField { value = choiceName , style = { minWidth = 80 } };
+            var choiceField = new TextField { value = choiceName, name = "choiceField" };
             choiceField.RegisterValueChangedCallback(value =>
             {
                 output.portName = value.newValue;

@@ -63,7 +63,7 @@ namespace EG.DialogEditor
             #region AddNodes
 
             // Create Node Dropdown
-            List<string> nodeTypes = new List<string>() { "+ DialogNode", "+ Event Node", "+ Decision Node" };
+            List<string> nodeTypes = new List<string>() { "+ DialogNode", "+ Event Node", "+ Decision Node", "+ Checkpoint Node" };
             var nodeDropdown = new DropdownField() 
             { name = "NodeDropdown" };
             nodeDropdown.AddToClassList("NodeCreate");
@@ -87,13 +87,16 @@ namespace EG.DialogEditor
                 switch (choice)
                 {
                     case "+ DialogNode":
-                        graphView.CreateNode(new DialogNode(viewCenterRect, null));
+                        graphView.CreateNode(new DialogNode(viewCenterRect));
                         break;
                     case "+ Event Node":
-                        graphView.CreateNode(new EventNode(viewCenterRect,null));
+                        graphView.CreateNode(new EventNode(viewCenterRect));
                         break;
                     case "+ Decision Node":
-                        graphView.CreateNode(new DecisionNode(viewCenterRect, null));
+                        graphView.CreateNode(new DecisionNode(viewCenterRect));
+                        break;
+                    case "+ Checkpoint Node":
+                        graphView.CreateNode(new CheckpointNode(viewCenterRect));
                         break;
                 }
             };
@@ -156,14 +159,119 @@ namespace EG.DialogEditor
 
         #region Save/Load
 
-        void Save(string saveName)
+        internal void Save(string saveName)
         {
 
+            #region Node Stuff 
+
+            var nodes = graphView.nodes.ToList().OfType<BaseNode>().ToList();
+            List<NodeBaseWrapper> wrappers = new List<NodeBaseWrapper>();
+
+            foreach (var node in nodes)
+            {
+                switch (node)
+                {
+                    case DialogNode dialogNode:
+                        wrappers.Add(new DialogNodeWrapper(node.Guid, node.GetPosition(), dialogNode.Text, dialogNode.TalkerName));
+                        break;
+                    case EventNode eventNode:
+                        wrappers.Add(new EventNodeWrapper(eventNode.Guid, node.GetPosition(), eventNode.DialogEvent));
+                        break;
+                    case DecisionNode decisionNode:
+                        wrappers.Add(new DecisionNodeWrapper(decisionNode.Guid, node.GetPosition(), decisionNode.Options));
+                        break;
+                    case CheckpointNode checkpointNode:
+                        wrappers.Add(new CheckpointNodeWrapper(checkpointNode.Guid, node.GetPosition() ));
+                        break;
+                    default :
+                        wrappers.Add(new StartNodeWrapper(node.Guid, node.GetPosition()));
+                        break;
+                }
+            }
+
+            for (int i = 0; i < wrappers.Count; i++)
+            {
+                var ports = nodes[i].GetOutputPorts();
+                Debug.Log($"Node {nodes[i].title} has {ports.Count} output ports.");
+
+                for (int j = 0; j < ports.Count; j++)
+                {
+                    foreach (var edge in ports[j].connections)
+                    {
+                        var targetNode = edge.input.node as BaseNode;
+                        int targetIndex = nodes.IndexOf(targetNode);
+                        wrappers[i].Connections.Add(new Connection() { OutputIndex = j, TargetNodeIndex = targetIndex });
+
+                        Debug.Log($"Saving connection from {nodes[i].title} to {targetNode.title} via output port {j}");
+                    }
+                }
+            }
+
+            #endregion
+
+            // the final save
+            DialogSave asset = ScriptableObject.CreateInstance<DialogSave>();
+            asset.Init(wrappers);
+
+            if (saveName == "" || saveName == null)
+            { saveName = "Save"; }
+
+            AssetDatabase.CreateAsset(asset, $"Assets/{saveName}.asset");
+            EditorUtility.SetDirty(asset);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+
+            EditorUtility.FocusProjectWindow();
+            Selection.activeObject = asset;
         }
 
-        void Load(DialogSave saveAsset)
+        internal void Load(DialogSave saveAsset)
         {
+            graphView.DeleteElements(graphView.graphElements.ToList());
 
+            var nodesCreated = new List<BaseNode>();
+
+            foreach (var wrapper in saveAsset.nodes)
+            {
+                switch (wrapper)
+                {
+                    case StartNodeWrapper startNode:
+                        var node = graphView.CreateEntryNode();
+                        nodesCreated.Add(node);
+                        node.SetGuid(startNode.Guid);
+                        break;
+
+                    case DialogNodeWrapper dialogNode:
+                        node = graphView.CreateNode(new DialogNode(dialogNode.NodePosition));
+                        nodesCreated.Add(node);
+                        node.SetGuid(dialogNode.Guid);
+                        break;
+
+                    case EventNodeWrapper eventNode:
+                        node = graphView.CreateNode(new EventNode(eventNode.NodePosition));
+                        nodesCreated.Add(node);
+                        node.SetGuid(eventNode.Guid);
+                        break;
+
+                    case DecisionNodeWrapper decisionNode:
+                        node = graphView.CreateNode(new DecisionNode(decisionNode.NodePosition));
+                        nodesCreated.Add(node);
+                        node.SetGuid(decisionNode.Guid);
+
+                        node.outputContainer.Clear();
+                        DecisionNode descitsionNode = node as DecisionNode;
+                        foreach (var choice in decisionNode.Options)
+                        { descitsionNode.AddChoicePort(choice); }
+                        break;
+
+                    case CheckpointNodeWrapper checkpointNode:
+                        node = graphView.CreateNode(new CheckpointNode(checkpointNode.NodePosition));
+                        nodesCreated.Add(node);
+                        node.SetGuid(checkpointNode.Guid);
+                        break;
+
+                }
+            }
         }
 
         #endregion

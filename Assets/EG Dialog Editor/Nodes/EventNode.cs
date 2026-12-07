@@ -12,10 +12,10 @@ namespace EG.DialogEditor
         public EventObject DialogEvent { private set; get; }
         public ObjectField objectField { private set; get; }
 
-        public EventNode(Rect nodeRectIn, string nodeNameIn) : base(nodeRectIn, nodeNameIn)
+        public EventNode(Rect nodeRectIn) : base(nodeRectIn)
         { }
 
-        public EventNode(Rect nodeRectIn, string nodeNameIn, EventObject eventInt) : base(nodeRectIn, nodeNameIn)
+        public EventNode(Rect nodeRectIn, EventObject eventInt) : base(nodeRectIn)
         {  DialogEvent = eventInt; }
 
         public override void CreateFields()

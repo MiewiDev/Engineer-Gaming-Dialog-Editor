@@ -1,1 +1,15 @@
 VisualElement {}
+
+#title.checkpoint-node-title{
+	background-color: rgb(96, 96, 32);
+}
+
+.unity-text-field__input
+{
+	min-width: 100px;
+	margin-left: -25px;
+}
+
+#choiceField {
+	padding-left: 25px;
+}
