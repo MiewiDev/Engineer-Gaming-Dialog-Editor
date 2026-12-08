@@ -25,7 +25,7 @@ namespace EG.DialogEditor
 
             GridBackground grid = new GridBackground();
             grid.name = "GridBackground";
-            grid.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/EG Dialog Editor/StyleSheets/GraphViewStyles.uss"));
+            grid.styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/EG Dialog Editor/Editor/StyleSheets/GraphViewStyles.uss"));
             grid.StretchToParentSize();
             Insert(0, grid);
 
@@ -138,6 +138,9 @@ namespace EG.DialogEditor
             node.RefreshPorts();
 
             AddElement(node);
+
+            node.selected = true;
+            FrameSelection();
             return node;
         }
 

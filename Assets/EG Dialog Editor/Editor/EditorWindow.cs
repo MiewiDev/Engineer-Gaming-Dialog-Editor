@@ -51,7 +51,7 @@ namespace EG.DialogEditor
         {
             var toolbar = new Toolbar();
 
-            StyleSheet toolbarStyleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/EG Dialog Editor/StyleSheets/ToolbarStyles.uss");
+            StyleSheet toolbarStyleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/EG Dialog Editor/Editor/StyleSheets/ToolbarStyles.uss");
             toolbar.styleSheets.Add(toolbarStyleSheet);
 
             var label = new Label("EG Dialogue Editor");
@@ -114,12 +114,20 @@ namespace EG.DialogEditor
             loadField.Q<Label>().style.minWidth = 40;
             loadField.style.minWidth = 180;
 
+            var LoadButton = new Button(() => Load(currentSave)) 
+            { text = "Load", name = "LoadButton", visible = false };
+
             loadField.RegisterValueChangedCallback(value =>
             {
+                SaveClearContainer.Add(LoadButton);
+
                 if (value.newValue is DialogSave saveAsset)
                 {
-                    Load(saveAsset);
+                    currentSave = saveAsset;
+                    LoadButton.visible = true;
                 }
+                if(value.newValue == null) 
+                { LoadButton.visible = false; }
             });
             SaveClearContainer.Add(loadField);
 
@@ -140,7 +148,7 @@ namespace EG.DialogEditor
             SaveClearContainer.Add(saveNameField);
 
             // Create Save Button
-            var save = new Button(() => Save(saveName)) 
+            var save = new Button(() => { loadField.value = Save(saveName); }) 
             { text = "Save", name = "SaveButton" };
 
             SaveClearContainer.Add(save);
@@ -159,7 +167,7 @@ namespace EG.DialogEditor
 
         #region Save/Load
 
-        internal void Save(string saveName)
+        internal DialogSave Save(string saveName)
         {
 
             #region Node Stuff 
@@ -223,6 +231,8 @@ namespace EG.DialogEditor
 
             EditorUtility.FocusProjectWindow();
             Selection.activeObject = asset;
+
+            return asset;
         }
 
         internal void Load(DialogSave saveAsset)
@@ -231,6 +241,7 @@ namespace EG.DialogEditor
 
             var nodesCreated = new List<BaseNode>();
 
+            // Create nodes foreach wrapper in the save asset
             foreach (var wrapper in saveAsset.nodes)
             {
                 switch (wrapper)
@@ -270,6 +281,32 @@ namespace EG.DialogEditor
                         node.SetGuid(checkpointNode.Guid);
                         break;
 
+                }
+            }
+
+            // Connect the nodes
+            for (int i = 0; i < nodesCreated.Count; i++)
+            {
+                var wrapper = saveAsset.nodes[i];
+                var node = nodesCreated[i];
+                foreach (var connection in wrapper.Connections)
+                {
+                    Port outputPort = null;
+                    if (node.GetType() != typeof(DecisionNode))
+                    { outputPort = node.GetOutputPorts()[connection.OutputIndex]; }
+                    else
+                    { outputPort = node.GetOutputPorts()[connection.OutputIndex + 1]; }
+
+
+                    var targetNode = nodesCreated[connection.TargetNodeIndex];
+                    var inputPort = targetNode.inputContainer[0] as Port;
+                    if (outputPort != null && inputPort != null)
+                    {
+                        var edge = outputPort.ConnectTo(inputPort);
+                        graphView.AddElement(edge);
+                    }
+
+                    Debug.Log($"Connecting {node.title} to {targetNode.title} via output port {connection.OutputIndex}");
                 }
             }
         }

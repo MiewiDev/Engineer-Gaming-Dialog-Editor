@@ -160,10 +160,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 181343006}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5336c813cc083754ab0d66939a01df21, type: 3}
+  m_Script: {fileID: 11500000, guid: 8ccfd1dcdf09ed5489c309b94c0e4602, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestNpc
-  dialogSave: {fileID: 11400000, guid: 6da209c9f6dd58845b4ee4d1e76a9a8e, type: 2}
+  m_EditorClassIdentifier: Samples::EG.Dialog.Samples.SampleNpc
+  save: {fileID: 11400000, guid: 6da209c9f6dd58845b4ee4d1e76a9a8e, type: 2}
 --- !u!1 &202123350
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,16 @@
+{
+    "name": "Samples",
+    "rootNamespace": "EG.DialogEditor",
+    "references": [
+        "EG.DialogRuntime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

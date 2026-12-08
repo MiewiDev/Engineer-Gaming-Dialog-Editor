@@ -33,7 +33,7 @@ namespace EG.DialogEditor
 
             title = DefaultNodeName;
 
-            styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/EG Dialog Editor/StyleSheets/NodeStyles.uss"));
+            styleSheets.Add(AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/EG Dialog Editor/Editor/StyleSheets/NodeStyles.uss"));
 
             CreateFields();
             CreatePorts();
