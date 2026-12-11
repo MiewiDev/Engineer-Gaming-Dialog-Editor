@@ -1,4 +1,6 @@
+using Codice.Client.Common.GameUI;
 using EG.DialogEditor;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -47,17 +49,7 @@ namespace EG.Dialog.Runtime
             }
         }
 
-        public int CurrentCheckpoint
-        {
-            get
-            { return CurrentCheckpoint; }
-
-            set 
-            { 
-              if (CurrentWrapper is CheckpointNodeWrapper checkpoint) 
-              { CurrentCheckpoint = CurrentNode; } 
-            }
-        }
+        public int CurrentCheckpoint { private set; get; }
 
         public List<string> CurrentChoice
         {
@@ -80,16 +72,22 @@ namespace EG.Dialog.Runtime
 
         public bool NextNode(int OutputPortIndex)
         {
-            if (OutputPortIndex >= 0 && OutputPortIndex < CurrentWrapper.Connections.Count)
+            // check if there is a next target node
+            if (CurrentWrapper.Connections[OutputPortIndex].TargetNodeIndex != -1)
             {
-                MoveToNode(CurrentWrapper.Connections[OutputPortIndex].TargetNodeIndex);
-                return true;
+                if (OutputPortIndex >= 0 && OutputPortIndex < CurrentWrapper.Connections.Count)
+                {
+                    MoveToNode(CurrentWrapper.Connections[OutputPortIndex].TargetNodeIndex);
+                    return true;
+                }
+                else
+                { return false; }
             }
             else
-            {
-                Debug.LogError($"Invalid output port index: {OutputPortIndex}");
-                return false;
-            }
+            { return false; }
         }
+
+        internal void TriggerCheckPoint()
+        { CurrentCheckpoint = CurrentNode; }
     }
 }

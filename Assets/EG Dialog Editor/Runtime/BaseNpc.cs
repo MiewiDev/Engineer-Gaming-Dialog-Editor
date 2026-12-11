@@ -29,17 +29,17 @@ namespace EG.Dialog.Runtime
         {
             if (isInDialog && isInChoice == false)
             {
-                if (save.nodes.Count > currentNode + 1)
+                if (currentWrapper.Connections.Count > 0)
                 {
                     if (runtimeGraph.NextNode(currentWrapper.Connections[0].OutputIndex))
                     { ProcessNode(); }
                     else
                     { EndDialog(); }
                 }
-                else { EndDialog(); }
+                else
+                { EndDialog(); }
             }
         }
-
 
         public virtual void Advance(int choice)
         {
@@ -80,7 +80,7 @@ namespace EG.Dialog.Runtime
                     break;
 
                 case CheckpointNodeWrapper:
-                    runtimeGraph.CurrentCheckpoint = currentNode;
+                    runtimeGraph.TriggerCheckPoint();
                     Advance();
                     break;
             }

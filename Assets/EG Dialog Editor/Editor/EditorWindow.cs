@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
+using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -222,6 +223,7 @@ namespace EG.DialogEditor
 
             AssetDatabase.CreateAsset(asset, $"Assets/{saveName}.asset");
             EditorUtility.SetDirty(asset);
+            AssetDatabase.SaveAssetIfDirty(asset);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 

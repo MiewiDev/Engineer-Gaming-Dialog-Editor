@@ -129,7 +129,6 @@ GameObject:
   m_Component:
   - component: {fileID: 181343008}
   - component: {fileID: 181343009}
-  - component: {fileID: 181343010}
   m_Layer: 0
   m_Name: Npc
   m_TagString: Untagged
@@ -164,52 +163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ccfd1dcdf09ed5489c309b94c0e4602, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Samples::EG.Dialog.Samples.SampleNpc
-  save: {fileID: 11400000, guid: b7789537582891d449240007f24ea16e, type: 2}
---- !u!114 &181343010
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 181343006}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e61d0f2369bb684fa0f46c469370249, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EG.DialogRuntime::EG.DialogEditor.EventHandler
-  events:
-  - eventObect: {fileID: 11400000, guid: c66953602f388e340a4779dcbbc47d8d, type: 2}
-    eventToInsert:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 1258526004}
-          m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
-          m_MethodName: set_text
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: BeforeEventOrSmth
-            m_BoolArgument: 0
-          m_CallState: 2
-  - eventObect: {fileID: 11400000, guid: c308ae4812f6ae445b67d85e1d031869, type: 2}
-    eventToInsert:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 1258526004}
-          m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
-          m_MethodName: set_text
-          m_Mode: 5
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: AfterEventOrSmth
-            m_BoolArgument: 0
-          m_CallState: 2
+  save: {fileID: 0}
 --- !u!1 &202123350
 GameObject:
   m_ObjectHideFlags: 0

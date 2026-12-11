@@ -21,7 +21,7 @@ namespace EG.DialogEditor
         [OnOpenAsset()]
         public static bool OpenGraph(int instanceID)
         {
-            UnityEngine.Object data = EditorUtility.EntityIdToObject(instanceID);
+            Object data = EditorUtility.EntityIdToObject(instanceID);
 
             if (data is DialogSave save)
             {

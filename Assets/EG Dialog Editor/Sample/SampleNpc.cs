@@ -32,15 +32,5 @@ namespace EG.Dialog.Samples
             Debug.Log("Dialog Ended");
             base.EndDialog();
         }
-
-        public void EventBefore()
-        {
-            Debug.Log("EventBefore");
-        }
-
-        public void EventAfter()
-        {
-            Debug.Log("EventAfter");
-        }
     }
 }

@@ -16,28 +16,22 @@ namespace EG.DialogEditor
 
         public DecisionNode(Rect nodeRectIn, List<string> optionsIn) : base(nodeRectIn)
         {
-            Options = optionsIn;
-           if(optionsIn != null)  foreach (var option in optionsIn)
-            { AddChoicePort(option); }
-
+            if (optionsIn != null)
+            { Options = optionsIn; }
             CreatePorts();
-        }
-
-        public override void CreateFields()
-        {
-            
         }
 
         public override void CreatePorts()
         {
             AddInputPort("Input", typeof(BaseNode), Port.Capacity.Multi);
-            AddChoicePort();
 
-            if (Options != null) 
+            if (Options != null && Options.Count != 0) 
             {
                 foreach(var option in Options)
-                { AddChoicePort(option); }
+                { AddChoicePort(option,true); }
             }
+            else
+            { AddChoicePort(); }
 
             var addChoiceButton = new Button(() => AddChoicePort()) { text = "+ Choice" };
             addChoiceButton.style.backgroundColor = new Color(0.3f, 0.5f, 0.3f);
@@ -47,7 +41,7 @@ namespace EG.DialogEditor
             titleButtonContainer.Add(addChoiceButton);
         }
 
-        public void AddChoicePort(string overriddenName = null)
+        public void AddChoicePort(string overriddenName = null, bool loadPorts = false)
         {
             var output = GetPortInstance(Direction.Output, typeof(BaseNode));
 
@@ -60,16 +54,15 @@ namespace EG.DialogEditor
             if (overriddenName != null) 
             { choiceName = overriddenName; }
 
-            var choiceField = new TextField { value = choiceName, name = choiceName };
-            //choiceField.style;
+            var choiceField = new TextField { value = choiceName, name = choiceName ,};
+            choiceField.style.paddingLeft = 25;
 
-            //Options.Add(choiceName);
-
+            if (loadPorts == false)
+            { Options.Add(choiceName); }
             choiceField.RegisterValueChangedCallback(value =>
             {
-                int i = Options.FindIndex(x => x == output.portName);
                 output.portName = value.newValue;
-                Options[i] = value.newValue;
+                Options[index] = value.newValue;
             });
             output.contentContainer.Add(choiceField);
 

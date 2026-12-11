@@ -8,7 +8,7 @@ namespace EG.DialogEditor
     public class Connection
     {
         public int OutputIndex;
-        public int TargetNodeIndex;
+        public int TargetNodeIndex = -1;
     }
     [Serializable]
     public class NodeBaseWrapper
