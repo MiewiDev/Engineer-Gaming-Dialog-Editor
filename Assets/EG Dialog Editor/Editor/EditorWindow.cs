@@ -87,13 +87,13 @@ namespace EG.DialogEditor
                 switch (choice)
                 {
                     case "+ DialogNode":
-                        graphView.CreateNode(new DialogNode(viewCenterRect));
+                        graphView.CreateNode(new DialogNode(viewCenterRect,null, null));
                         break;
                     case "+ Event Node":
-                        graphView.CreateNode(new EventNode(viewCenterRect));
+                        graphView.CreateNode(new EventNode(viewCenterRect,null));
                         break;
                     case "+ Decision Node":
-                        graphView.CreateNode(new DecisionNode(viewCenterRect));
+                        graphView.CreateNode(new DecisionNode(viewCenterRect, null));
                         break;
                     case "+ Checkpoint Node":
                         graphView.CreateNode(new CheckpointNode(viewCenterRect));
@@ -200,8 +200,6 @@ namespace EG.DialogEditor
             for (int i = 0; i < wrappers.Count; i++)
             {
                 var ports = nodes[i].GetOutputPorts();
-                Debug.Log($"Node {nodes[i].title} has {ports.Count} output ports.");
-
                 for (int j = 0; j < ports.Count; j++)
                 {
                     foreach (var edge in ports[j].connections)
@@ -209,8 +207,6 @@ namespace EG.DialogEditor
                         var targetNode = edge.input.node as BaseNode;
                         int targetIndex = nodes.IndexOf(targetNode);
                         wrappers[i].Connections.Add(new Connection() { OutputIndex = j, TargetNodeIndex = targetIndex });
-
-                        Debug.Log($"Saving connection from {nodes[i].title} to {targetNode.title} via output port {j}");
                     }
                 }
             }
@@ -253,26 +249,22 @@ namespace EG.DialogEditor
                         break;
 
                     case DialogNodeWrapper dialogNode:
-                        node = graphView.CreateNode(new DialogNode(dialogNode.NodePosition));
+                        node = graphView.CreateNode(new DialogNode(dialogNode.NodePosition, dialogNode.Text , dialogNode.Speaker));
                         nodesCreated.Add(node);
                         node.SetGuid(dialogNode.Guid);
                         break;
 
                     case EventNodeWrapper eventNode:
-                        node = graphView.CreateNode(new EventNode(eventNode.NodePosition));
+                        node = graphView.CreateNode(new EventNode(eventNode.NodePosition, eventNode.Event));
                         nodesCreated.Add(node);
                         node.SetGuid(eventNode.Guid);
                         break;
 
                     case DecisionNodeWrapper decisionNode:
-                        node = graphView.CreateNode(new DecisionNode(decisionNode.NodePosition));
+                        node = graphView.CreateNode(new DecisionNode(decisionNode.NodePosition, decisionNode.Options));
                         nodesCreated.Add(node);
                         node.SetGuid(decisionNode.Guid);
 
-                        node.outputContainer.Clear();
-                        DecisionNode descitsionNode = node as DecisionNode;
-                        foreach (var choice in decisionNode.Options)
-                        { descitsionNode.AddChoicePort(choice); }
                         break;
 
                     case CheckpointNodeWrapper checkpointNode:
@@ -306,7 +298,6 @@ namespace EG.DialogEditor
                         graphView.AddElement(edge);
                     }
 
-                    Debug.Log($"Connecting {node.title} to {targetNode.title} via output port {connection.OutputIndex}");
                 }
             }
         }

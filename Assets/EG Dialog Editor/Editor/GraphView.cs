@@ -97,9 +97,9 @@ namespace EG.DialogEditor
         {
             base.BuildContextualMenu(evt);
             Rect pos = new Rect(contentViewContainer.WorldToLocal(evt.mousePosition), Vector2.zero);
-            evt.menu.AppendAction("Add Node/Add Dialogue Node", _ => CreateNode(new DialogNode(pos)));
-            evt.menu.AppendAction("Add Node/Add Event Node", _ => CreateNode(new EventNode(pos)));
-            evt.menu.AppendAction("Add Node/Add Decision Node", _ => CreateNode(new DecisionNode(pos)));
+            evt.menu.AppendAction("Add Node/Add Dialogue Node", _ => CreateNode(new DialogNode(pos,null,null)));
+            evt.menu.AppendAction("Add Node/Add Event Node", _ => CreateNode(new EventNode(pos, null)));
+            evt.menu.AppendAction("Add Node/Add Decision Node", _ => CreateNode(new DecisionNode(pos,null)));
             evt.menu.AppendAction("Add Node/Add Checkpoint Node", _ => CreateNode(new CheckpointNode(pos)));
         }
 

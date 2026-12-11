@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEditor.UIElements;
+using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEditor.Experimental.GraphView;
-using UnityEngine.UIElements;
 using UnityEditor.UI;
+using UnityEditor.UIElements;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace EG.DialogEditor
 {
@@ -12,12 +13,15 @@ namespace EG.DialogEditor
     {
         public List<string> Options { get; private set; } = new List<string>();
         public override string DefaultNodeName { get; protected set; } = "DecisionNode";
-        
-        public DecisionNode(Rect nodeRectIn) : base(nodeRectIn)
-        { }
 
         public DecisionNode(Rect nodeRectIn, List<string> optionsIn) : base(nodeRectIn)
-        { Options = optionsIn ?? new List<string>(); }
+        {
+            Options = optionsIn;
+           if(optionsIn != null)  foreach (var option in optionsIn)
+            { AddChoicePort(option); }
+
+            CreatePorts();
+        }
 
         public override void CreateFields()
         {
@@ -28,6 +32,12 @@ namespace EG.DialogEditor
         {
             AddInputPort("Input", typeof(BaseNode), Port.Capacity.Multi);
             AddChoicePort();
+
+            if (Options != null) 
+            {
+                foreach(var option in Options)
+                { AddChoicePort(option); }
+            }
 
             var addChoiceButton = new Button(() => AddChoicePort()) { text = "+ Choice" };
             addChoiceButton.style.backgroundColor = new Color(0.3f, 0.5f, 0.3f);
@@ -45,13 +55,21 @@ namespace EG.DialogEditor
             if (oldLabel != null) output.contentContainer.Remove(oldLabel);
 
             int index = outputContainer.Query<Port>().ToList().Count;
-            var choiceName = string.IsNullOrEmpty(overriddenName) ? $"Choice {index + 1}" : overriddenName;
 
-            var choiceField = new TextField { value = choiceName, name = "choiceField" };
+            string choiceName = $"Choice {index + 1}";
+            if (overriddenName != null) 
+            { choiceName = overriddenName; }
+
+            var choiceField = new TextField { value = choiceName, name = choiceName };
+            //choiceField.style;
+
+            //Options.Add(choiceName);
+
             choiceField.RegisterValueChangedCallback(value =>
             {
+                int i = Options.FindIndex(x => x == output.portName);
                 output.portName = value.newValue;
-                Options.Add(value.newValue);
+                Options[i] = value.newValue;
             });
             output.contentContainer.Add(choiceField);
 

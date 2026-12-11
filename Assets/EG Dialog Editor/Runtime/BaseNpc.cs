@@ -1,4 +1,5 @@
 using EG.DialogEditor;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -86,7 +87,10 @@ namespace EG.Dialog.Runtime
         }
 
         public virtual void EndDialog()
-        { isInDialog = false; }
+        {
+            runtimeGraph.MoveToNode(runtimeGraph.CurrentCheckpoint);
+            isInDialog = false;
+        }
 
         public virtual void DisplayText(string text,string speaker)
         { Debug.Log($"Displaying text: {text}, Speaker: {speaker}"); }

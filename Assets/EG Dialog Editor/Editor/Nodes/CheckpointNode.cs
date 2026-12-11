@@ -10,7 +10,10 @@ namespace EG.DialogEditor
         public override string DefaultNodeName { get; protected set; } = "CheckpointNode";
 
         public CheckpointNode(Rect nodeRectIn) : base(nodeRectIn)
-        { titleContainer.AddToClassList("checkpoint-node-title"); }
+        { 
+            titleContainer.AddToClassList("checkpoint-node-title");
+            CreatePorts();
+        }
 
 
         public override void CreatePorts()

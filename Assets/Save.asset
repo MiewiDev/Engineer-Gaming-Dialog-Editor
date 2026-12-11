@@ -13,7 +13,17 @@ MonoBehaviour:
   m_Name: Save
   m_EditorClassIdentifier: EG.DialogEditor::EG.DialogEditor.DialogSave
   nodes:
-  - Connections:
-    - OutputIndex: 0
-      TargetNodeIndex: 1
-  - Connections: []
+  - rid: 6766526734477820095
+  - rid: 6766526734477820096
+  references:
+    version: 2
+    RefIds:
+    - rid: 6766526734477820095
+      type: {class: StartNodeWrapper, ns: EG.DialogEditor, asm: EG.DialogEditor}
+      data:
+        Connections: []
+    - rid: 6766526734477820096
+      type: {class: DecisionNodeWrapper, ns: EG.DialogEditor, asm: EG.DialogEditor}
+      data:
+        Connections: []
+        Options: []

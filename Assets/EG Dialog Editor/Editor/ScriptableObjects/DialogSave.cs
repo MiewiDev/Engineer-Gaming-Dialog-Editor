@@ -8,7 +8,7 @@ namespace EG.DialogEditor
     [CreateAssetMenu(fileName = "DialogSave", menuName = "Engineer Gaming/DialogSave")]
     public class DialogSave : ScriptableObject
     {
-        [SerializeField] public List<NodeBaseWrapper> nodes = new List<NodeBaseWrapper>();
+        [SerializeReference] public List<NodeBaseWrapper> nodes = new List<NodeBaseWrapper>();
     
         public void Init(List<NodeBaseWrapper> nodesIn)
         {

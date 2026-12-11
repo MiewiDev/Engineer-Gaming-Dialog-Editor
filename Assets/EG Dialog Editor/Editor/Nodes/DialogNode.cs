@@ -11,21 +11,23 @@ namespace EG.DialogEditor
         public string TalkerName { get; private set; }
         public string Text { get; private set; }
 
-        public DialogNode(Rect nodeRectIn) : base(nodeRectIn)
-        { }
-
         public DialogNode(Rect nodeRectIn, string dialogueTextIn, string nameIn) : base(nodeRectIn)
         {
             Text = dialogueTextIn;
             TalkerName = nameIn;
+
+            CreateFields();
+            CreatePorts();
         }
 
 
         public override void CreateFields()
         {
             var nameField = new TextField("Talker Name");
-            nameField.value = TalkerName;
-            nameField.style.minWidth = 80;
+            {
+                nameField.value = TalkerName;
+                nameField.style.minWidth = 80;
+            }
 
             nameField.RegisterValueChangedCallback(evt => TalkerName = evt.newValue);
             mainContainer.Add(nameField);
